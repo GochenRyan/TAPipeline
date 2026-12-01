@@ -48,12 +48,7 @@ if exist "%REQS%" (
     if not exist "%PY_SITE%" mkdir "%PY_SITE%"
     if exist "%MAYA_LOCATION%\bin\mayapy.exe" (
         echo [TAPipeline] Syncing Python dependencies into "%PY_SITE%"...
-        "%MAYA_LOCATION%\bin\mayapy.exe" -m pip install ^
-            -r "%REQS%" ^
-            -t "%PY_SITE%" ^
-            --upgrade ^
-            --disable-pip-version-check ^
-            --quiet
+        "%MAYA_LOCATION%\bin\mayapy.exe" "%TOOLKIT_ROOT%\sync_dependencies.py"
         if errorlevel 1 (
             echo [TAPipeline] WARN: dependency sync failed; launching anyway.
         ) else (
