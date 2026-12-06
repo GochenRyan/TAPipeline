@@ -1,6 +1,7 @@
 from maya import cmds
 
-cmds.evalDeferred(
-    "from tapipeline_bootstrap import bootstrap; bootstrap.run()",
-    lowestPriority=True,
-)
+if not cmds.about(batch=True):
+    cmds.evalDeferred(
+        "from tapipeline_bootstrap import bootstrap; bootstrap.run()",
+        lowestPriority=True,
+    )

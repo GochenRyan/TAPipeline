@@ -2,7 +2,7 @@
 # TAPipeline runtime Python dependencies for Maya 2026
 # ------------------------------------------------------------
 # launch.bat runs:
-#   mayapy.exe -m pip install -r <this file> -t toolkit/Maya2026/python/3.11
+#   mayapy.exe toolkit/Maya2026/sync_dependencies.py
 #
 # Rules:
 #   - Do NOT list packages that Maya 2026 already ships
@@ -19,3 +19,5 @@
 #   shiboken6 6.5.3
 #   numpy     1.26.4
 # ------------------------------------------------------------
+
+meshoptimizer==0.2.30a0

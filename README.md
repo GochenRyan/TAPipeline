@@ -40,9 +40,17 @@ TAPipeline/
 4. Maya auto-imports `tools/userSetup.py`, which uses `evalDeferred` to call `tapipeline_bootstrap.bootstrap.run()` once the main window exists.
 5. `bootstrap.run()` initializes the rotating log file and creates the top-level menu.
 
+## Level LOD
+
+Open **TAPipeline > Geometry > Level LOD**, select one or more source transforms, and click **Use selection**. Set retention percentages and relative error limits under **Build settings**, then choose **Generate LODs**. The original meshes stay in place. The world-level groups |LOD1, |LOD2, etc. mirror the source hierarchy with matching suffixes. A build replaces only the selected branches. Selecting a parent includes its descendants. Generated trees are excluded from input, and other regions keep their existing geometry. Selecting an old-format source root rebuilds its local LOD trees into the shared world groups. The preview selector switches the displayed level. Save the Maya scene to keep the meshes and transform connections.
+
+**TAPipeline > Project Settings** stores the asset repository path in a local Maya optionVar. An optional `tapipeline.toml` at that root supplies the initial recipe through `lod.levels` entries with `keep` (fraction) and `max_error`. Existing generated trees retain their own build settings.
+
+Run the scene regression tests with `"%MAYA_LOCATION%\bin\mayapy.exe" toolkit/Maya2026/tests/test_level_lod.py` after the first dependency sync. The test opens temporary Maya scenes.
+
 ## Adding a Python dependency
 
-1. Edit `toolkit/Maya2026/requirements.txt`.
+1. Pin the dependency in `toolkit/Maya2026/requirements.txt` and place its Windows CPython 3.11 wheel in `toolkit/Maya2026/wheels/`. Launch installs offline with `--no-deps` to preserve Maya’s bundled NumPy. The included meshoptimizer wheel was built from the PyPI 0.2.30a0 source distribution using CPython 3.11 and MSVC.
 2. Re-run `launch.bat`. The pip install step is idempotent and `--upgrade` will pick up the new package.
 
 ## Adding a Python tool
@@ -60,4 +68,4 @@ TAPipeline/
 
 - **No TAPipeline menu**: open the Script Editor and check for tracebacks. Verify `MAYA_MODULE_PATH` points at `toolkit/Maya2026/` (run `import os; print(os.environ["MAYA_MODULE_PATH"])`).
 - **`ImportError: tapipeline_bootstrap`**: confirm `tools/` is in `sys.path`. Print `sys.path` in the Script Editor; the `tools/` folder should be there courtesy of `TAPipeline.mod`.
-- **Dependency install fails**: rerun `launch.bat` from a `cmd` window so the `pip` output stays visible, or run the `mayapy -m pip install` line manually.
+- **Dependency install fails**: rerun `launch.bat` from a `cmd` window so the `pip` output stays visible, or run `mayapy toolkit/Maya2026/sync_dependencies.py` manually.
